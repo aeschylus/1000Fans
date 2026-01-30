@@ -1,0 +1,243 @@
+{
+  "phases": [
+    {
+      "number": 1,
+      "title": "Phase 1: Foundation",
+      "description": "Set up the core Next.js project infrastructure with authentication and database.",
+      "labels": ["phase-1", "foundation", "epic"],
+      "milestone": "MVP Foundation",
+      "children": [
+        {
+          "title": "Initialize Next.js 14 project with TypeScript and App Router",
+          "body": "## Description\nSet up a new Next.js 14 project with:\n- TypeScript configuration\n- App Router (not Pages Router)\n- ESLint and Prettier\n- Path aliases configured\n\n## Acceptance Criteria\n- [ ] `npx create-next-app@latest` with TypeScript\n- [ ] App Router structure in `/app` directory\n- [ ] ESLint configured with Next.js rules\n- [ ] Prettier configured for consistent formatting\n- [ ] `tsconfig.json` with `@/` path alias\n- [ ] Project runs with `npm run dev`",
+          "labels": ["phase-1", "setup", "good-first-issue"]
+        },
+        {
+          "title": "Configure Tailwind CSS with custom design tokens",
+          "body": "## Description\nSet up Tailwind CSS with custom design system:\n- Brand colors (fan visualization colors)\n- Typography scale\n- Spacing system\n- Component variants\n\n## Acceptance Criteria\n- [ ] Tailwind CSS installed and configured\n- [ ] Custom color palette in `tailwind.config.ts`\n- [ ] Custom font (Didot or similar serif for headers)\n- [ ] Dark mode support configured\n- [ ] Base component styles established",
+          "labels": ["phase-1", "styling", "design-system"]
+        },
+        {
+          "title": "Set up Prisma ORM with PostgreSQL",
+          "body": "## Description\nConfigure Prisma as the ORM with PostgreSQL:\n- Schema design for users, creators, fans\n- Migration workflow\n- Seed data for development\n\n## Acceptance Criteria\n- [ ] Prisma installed and initialized\n- [ ] PostgreSQL connection configured\n- [ ] Base schema with User model\n- [ ] Migration created and applied\n- [ ] Prisma Client generated\n- [ ] Basic seed script created",
+          "labels": ["phase-1", "database", "prisma"]
+        },
+        {
+          "title": "Implement NextAuth.js authentication",
+          "body": "## Description\nSet up authentication with NextAuth.js:\n- Email/password authentication\n- OAuth providers (Google, GitHub)\n- Session management\n- Protected routes\n\n## Acceptance Criteria\n- [ ] NextAuth.js configured with Prisma adapter\n- [ ] Email/password provider working\n- [ ] Google OAuth provider configured\n- [ ] GitHub OAuth provider configured\n- [ ] Session available in server and client components\n- [ ] Auth middleware for protected routes\n- [ ] Sign in/out pages created",
+          "labels": ["phase-1", "auth", "security"]
+        },
+        {
+          "title": "Create base layouts and navigation components",
+          "body": "## Description\nBuild the core layout components:\n- Root layout with providers\n- Dashboard layout (authenticated)\n- Public layout\n- Navigation components\n- Footer component\n\n## Acceptance Criteria\n- [ ] Root layout with ThemeProvider, SessionProvider\n- [ ] Dashboard sidebar navigation\n- [ ] Mobile-responsive navigation\n- [ ] Breadcrumb component\n- [ ] Footer with links\n- [ ] Loading states/skeletons",
+          "labels": ["phase-1", "ui", "components"]
+        },
+        {
+          "title": "Build landing page with value proposition",
+          "body": "## Description\nCreate a compelling landing page that explains the 1000 True Fans concept:\n- Hero section with visual fan representation\n- Value proposition for creators\n- How it works section\n- Pricing preview\n- CTA to sign up\n\n## Acceptance Criteria\n- [ ] Hero with animated fan grid visualization\n- [ ] Clear value proposition copy\n- [ ] 3-step \"How it works\" section\n- [ ] Testimonials/social proof section\n- [ ] Pricing tiers preview\n- [ ] Email capture for waitlist\n- [ ] Mobile responsive design",
+          "labels": ["phase-1", "landing-page", "marketing"]
+        },
+        {
+          "title": "Set up environment configuration and deployment",
+          "body": "## Description\nConfigure environment variables and Vercel deployment:\n- Environment variable management\n- Vercel project setup\n- Preview deployments\n- Production deployment\n\n## Acceptance Criteria\n- [ ] `.env.example` with all required variables\n- [ ] Environment validation with Zod\n- [ ] Vercel project connected to repo\n- [ ] Preview deployments on PRs\n- [ ] Production deployment working\n- [ ] Database connection in production",
+          "labels": ["phase-1", "devops", "deployment"]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Phase 2: Creator Onboarding",
+      "description": "Enable creators to register, connect Stripe, and set up their profiles and subscription tiers.",
+      "labels": ["phase-2", "creator", "epic"],
+      "milestone": "Creator MVP",
+      "children": [
+        {
+          "title": "Create creator registration and role assignment flow",
+          "body": "## Description\nBuild the flow for users to become creators:\n- Creator application form\n- Role upgrade from FAN to CREATOR\n- Creator-specific onboarding steps\n\n## Acceptance Criteria\n- [ ] \"Become a Creator\" CTA on dashboard\n- [ ] Creator application form with basic info\n- [ ] Role updated in database\n- [ ] Redirect to creator onboarding\n- [ ] Creator dashboard access granted",
+          "labels": ["phase-2", "onboarding", "creator"]
+        },
+        {
+          "title": "Implement Stripe Connect Express onboarding",
+          "body": "## Description\nIntegrate Stripe Connect for creator payouts:\n- Express account creation\n- OAuth onboarding flow\n- Account status tracking\n- Webhook handling for account updates\n\n## Acceptance Criteria\n- [ ] Stripe Connect Express account creation\n- [ ] OAuth flow redirect to Stripe\n- [ ] Return URL handling\n- [ ] Account status stored in database\n- [ ] Webhook for `account.updated` events\n- [ ] UI showing connection status\n- [ ] Re-onboarding for incomplete accounts\n\n## Resources\n- [Stripe Connect Express](https://stripe.com/docs/connect/express-accounts)",
+          "labels": ["phase-2", "stripe", "payments"]
+        },
+        {
+          "title": "Build creator profile setup page",
+          "body": "## Description\nCreate the profile setup interface:\n- Unique slug selection\n- Bio and description\n- Avatar and banner upload\n- Social links\n- Profile preview\n\n## Acceptance Criteria\n- [ ] Slug input with availability check\n- [ ] Rich text bio editor\n- [ ] Image upload for avatar (with crop)\n- [ ] Image upload for banner\n- [ ] Social links (Twitter, YouTube, etc.)\n- [ ] Live preview of public profile\n- [ ] Form validation and error states",
+          "labels": ["phase-2", "profile", "ui"]
+        },
+        {
+          "title": "Create subscription tier management interface",
+          "body": "## Description\nBuild the interface for creators to define subscription tiers:\n- Create/edit/delete tiers\n- Set pricing and intervals\n- Define benefits per tier\n- Sync with Stripe Products/Prices\n\n## Acceptance Criteria\n- [ ] Tier creation form (name, price, benefits)\n- [ ] Support for monthly/yearly intervals\n- [ ] Drag-and-drop tier reordering\n- [ ] Benefits list editor\n- [ ] Stripe Product/Price creation on save\n- [ ] Tier editing with Stripe sync\n- [ ] Tier archival (soft delete)\n- [ ] Default tier templates",
+          "labels": ["phase-2", "tiers", "stripe"]
+        },
+        {
+          "title": "Build public creator profile page",
+          "body": "## Description\nCreate the public-facing creator profile at `/[creatorSlug]`:\n- Creator bio and info\n- Subscription tier cards\n- Subscribe CTA buttons\n- Content preview (for non-subscribers)\n- Fan count display\n\n## Acceptance Criteria\n- [ ] Dynamic route `/[creatorSlug]`\n- [ ] Creator info display (avatar, bio, links)\n- [ ] Tier cards with pricing and benefits\n- [ ] Subscribe buttons per tier\n- [ ] SEO metadata (og:image, description)\n- [ ] 404 for non-existent creators\n- [ ] Mobile responsive design",
+          "labels": ["phase-2", "public-profile", "ui"]
+        },
+        {
+          "title": "Implement creator settings and account management",
+          "body": "## Description\nBuild the settings pages for creators:\n- Profile settings\n- Stripe account management\n- Notification preferences\n- Account deletion\n\n## Acceptance Criteria\n- [ ] Profile edit form\n- [ ] Stripe dashboard link\n- [ ] Payout schedule display\n- [ ] Email notification toggles\n- [ ] Password change\n- [ ] Account deletion with confirmation",
+          "labels": ["phase-2", "settings", "creator"]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Phase 3: Fan Grid & Dashboard",
+      "description": "Build the iconic 1000 fans visualization and creator metrics dashboard.",
+      "labels": ["phase-3", "dashboard", "epic"],
+      "milestone": "Dashboard MVP",
+      "children": [
+        {
+          "title": "Design and implement the 1000 Fans grid visualization",
+          "body": "## Description\nCreate the iconic visual representation of a creator's journey to 1000 fans:\n- 1000-cell grid (inspired by original fan.png concept)\n- Color coding by fan status/tier\n- Hover states showing fan info\n- Animation for new fan additions\n- Progress celebration milestones\n\n## Acceptance Criteria\n- [ ] 1000-cell grid component (responsive)\n- [ ] Color coding: empty, supporter, true fan, super fan, patron\n- [ ] Hover tooltip with fan name/tier\n- [ ] Click to view fan details\n- [ ] Smooth animation when fans added\n- [ ] Milestone celebrations (100, 500, 1000)\n- [ ] Performance optimized (virtualization if needed)\n- [ ] Mobile-friendly grid view",
+          "labels": ["phase-3", "visualization", "core-feature", "design"]
+        },
+        {
+          "title": "Build real-time metrics dashboard widgets",
+          "body": "## Description\nCreate dashboard widgets showing key metrics:\n- Total fan count\n- Monthly Recurring Revenue (MRR)\n- Fan growth rate\n- Churn rate\n- Average revenue per fan\n\n## Acceptance Criteria\n- [ ] Fan count widget with trend\n- [ ] MRR widget with trend graph\n- [ ] Growth rate calculation and display\n- [ ] Churn rate widget\n- [ ] ARPF (Avg Revenue Per Fan) widget\n- [ ] Sparkline charts for trends\n- [ ] Real-time updates (or polling)\n- [ ] Loading skeletons",
+          "labels": ["phase-3", "metrics", "dashboard"]
+        },
+        {
+          "title": "Implement fan health scoring system",
+          "body": "## Description\nCreate a health score algorithm for each fan:\n- Engagement metrics (content views, interactions)\n- Payment history (successful, failed)\n- Subscription tenure\n- Activity recency\n\n## Acceptance Criteria\n- [ ] Health score algorithm (0-100)\n- [ ] Score breakdown by factor\n- [ ] Visual indicator on fan grid\n- [ ] At-risk fans highlighting\n- [ ] Health score history tracking\n- [ ] Batch calculation job\n- [ ] API endpoint for fan health",
+          "labels": ["phase-3", "health-score", "algorithm"]
+        },
+        {
+          "title": "Create goal tracking and milestone system",
+          "body": "## Description\nBuild goal setting and progress tracking:\n- Customizable fan goal (default 1000)\n- Milestone definitions\n- Progress percentage\n- Estimated time to goal\n- Celebration animations\n\n## Acceptance Criteria\n- [ ] Goal setting UI (default 1000)\n- [ ] Progress bar/ring visualization\n- [ ] Milestones at 10, 50, 100, 250, 500, 750, 1000\n- [ ] ETA calculation based on growth rate\n- [ ] Confetti animation at milestones\n- [ ] Shareable milestone cards\n- [ ] Goal history tracking",
+          "labels": ["phase-3", "goals", "gamification"]
+        },
+        {
+          "title": "Build fan list and management interface",
+          "body": "## Description\nCreate a detailed fan list view with management capabilities:\n- Sortable/filterable fan table\n- Fan search\n- Bulk actions\n- Export functionality\n\n## Acceptance Criteria\n- [ ] Paginated fan table\n- [ ] Sort by: name, tier, joined date, health\n- [ ] Filter by: tier, status, health range\n- [ ] Search by name/email\n- [ ] Bulk select and actions\n- [ ] Export to CSV\n- [ ] Individual fan detail modal\n- [ ] Quick actions (message, view)",
+          "labels": ["phase-3", "fan-management", "ui"]
+        },
+        {
+          "title": "Implement dashboard notifications and activity feed",
+          "body": "## Description\nBuild a notification system for creator events:\n- New subscriber notifications\n- Churn alerts\n- Payment failures\n- Milestone achievements\n- Activity feed timeline\n\n## Acceptance Criteria\n- [ ] Notification bell with unread count\n- [ ] Notification dropdown/panel\n- [ ] Activity feed on dashboard\n- [ ] Mark as read functionality\n- [ ] Notification preferences\n- [ ] Push notification support (optional)\n- [ ] Email digest option",
+          "labels": ["phase-3", "notifications", "activity"]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Phase 4: Subscriptions",
+      "description": "Implement the full Stripe subscription flow for fans subscribing to creators.",
+      "labels": ["phase-4", "subscriptions", "epic"],
+      "milestone": "Payments MVP",
+      "children": [
+        {
+          "title": "Implement Stripe Checkout subscription flow",
+          "body": "## Description\nBuild the subscription purchase flow using Stripe Checkout:\n- Checkout session creation\n- Success/cancel handling\n- Subscription record creation\n- Welcome email trigger\n\n## Acceptance Criteria\n- [ ] Checkout session API endpoint\n- [ ] Redirect to Stripe Checkout\n- [ ] Success page with confirmation\n- [ ] Cancel page with retry option\n- [ ] Subscription record in database\n- [ ] Application fee configuration\n- [ ] Transfer to creator's Stripe account\n- [ ] Welcome email to new fan",
+          "labels": ["phase-4", "stripe", "checkout"]
+        },
+        {
+          "title": "Build Stripe webhook handlers for subscription events",
+          "body": "## Description\nHandle all subscription lifecycle events via webhooks:\n- subscription.created\n- subscription.updated\n- subscription.deleted\n- invoice.paid\n- invoice.payment_failed\n- customer.subscription.trial_will_end\n\n## Acceptance Criteria\n- [ ] Webhook endpoint with signature verification\n- [ ] Handler for each subscription event\n- [ ] Database updates on events\n- [ ] Idempotency handling\n- [ ] Error logging and alerts\n- [ ] Retry logic for failures\n- [ ] Webhook event log for debugging",
+          "labels": ["phase-4", "stripe", "webhooks"]
+        },
+        {
+          "title": "Create fan subscription management portal",
+          "body": "## Description\nBuild the interface for fans to manage their subscriptions:\n- View active subscriptions\n- Upgrade/downgrade tier\n- Update payment method\n- Cancel subscription\n- View billing history\n\n## Acceptance Criteria\n- [ ] Subscriptions list page\n- [ ] Subscription detail view\n- [ ] Tier change flow\n- [ ] Stripe Customer Portal integration\n- [ ] Payment method update\n- [ ] Cancel with feedback form\n- [ ] Billing history table\n- [ ] Invoice download",
+          "labels": ["phase-4", "fan-portal", "ui"]
+        },
+        {
+          "title": "Implement creator payout dashboard",
+          "body": "## Description\nBuild the payout visibility for creators:\n- Payout schedule display\n- Payout history\n- Balance information\n- Stripe Express dashboard link\n\n## Acceptance Criteria\n- [ ] Current balance display\n- [ ] Pending payouts view\n- [ ] Payout history table\n- [ ] Link to Stripe Express dashboard\n- [ ] Payout schedule explanation\n- [ ] Fee breakdown display\n- [ ] Year-to-date earnings",
+          "labels": ["phase-4", "payouts", "creator"]
+        },
+        {
+          "title": "Handle subscription failures and dunning",
+          "body": "## Description\nImplement payment failure handling:\n- Failed payment notifications\n- Retry logic\n- Grace period handling\n- Dunning emails\n- Subscription pause/cancel on failure\n\n## Acceptance Criteria\n- [ ] Failed payment webhook handling\n- [ ] Email to fan on failure\n- [ ] Email to creator on fan payment failure\n- [ ] Automatic retry configuration\n- [ ] Grace period before cancellation\n- [ ] Update fan status during dunning\n- [ ] Recovery success handling",
+          "labels": ["phase-4", "dunning", "payments"]
+        },
+        {
+          "title": "Implement promo codes and discounts",
+          "body": "## Description\nAdd promotional code support:\n- Creator-created promo codes\n- Percentage or fixed discounts\n- Usage limits\n- Expiration dates\n- Apply at checkout\n\n## Acceptance Criteria\n- [ ] Promo code CRUD for creators\n- [ ] Stripe Coupon/Promotion Code creation\n- [ ] Promo code input at checkout\n- [ ] Validation and error messages\n- [ ] Usage tracking\n- [ ] Promo code analytics",
+          "labels": ["phase-4", "promotions", "marketing"]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Phase 5: Content & Engagement",
+      "description": "Build content creation, delivery, and fan engagement features.",
+      "labels": ["phase-5", "content", "epic"],
+      "milestone": "Content MVP",
+      "children": [
+        {
+          "title": "Build tiered content posting system",
+          "body": "## Description\nCreate the content creation interface for creators:\n- Rich text editor\n- Media uploads (images, videos, files)\n- Tier-based access control\n- Scheduling\n- Draft/publish workflow\n\n## Acceptance Criteria\n- [ ] Rich text editor (Tiptap or similar)\n- [ ] Image upload with optimization\n- [ ] Video embed support\n- [ ] File attachment support\n- [ ] Tier selection for access\n- [ ] Schedule for future publish\n- [ ] Draft saving\n- [ ] Preview before publish\n- [ ] Edit published posts",
+          "labels": ["phase-5", "content-creation", "editor"]
+        },
+        {
+          "title": "Implement content access control and gating",
+          "body": "## Description\nBuild the access control system:\n- Tier-based content visibility\n- Teaser/preview for non-subscribers\n- Unlock prompts\n- Access verification\n\n## Acceptance Criteria\n- [ ] Middleware for content access check\n- [ ] Teaser content for locked posts\n- [ ] Blur/lock visual treatment\n- [ ] \"Subscribe to unlock\" CTA\n- [ ] Tier upgrade prompts\n- [ ] Access logging for analytics",
+          "labels": ["phase-5", "access-control", "security"]
+        },
+        {
+          "title": "Create fan content feed",
+          "body": "## Description\nBuild the personalized feed for fans:\n- Aggregated posts from subscribed creators\n- Chronological and algorithmic sorting\n- Infinite scroll\n- Like/save functionality\n\n## Acceptance Criteria\n- [ ] Feed page for authenticated fans\n- [ ] Posts from all subscribed creators\n- [ ] Chronological default sort\n- [ ] Infinite scroll pagination\n- [ ] Like/heart posts\n- [ ] Save/bookmark posts\n- [ ] Creator avatar and link\n- [ ] Empty state for no subscriptions",
+          "labels": ["phase-5", "feed", "fan"]
+        },
+        {
+          "title": "Implement email broadcast system",
+          "body": "## Description\nBuild email sending capabilities for creators:\n- Compose email to fans\n- Segment by tier\n- Email templates\n- Send history\n- Open/click tracking\n\n## Acceptance Criteria\n- [ ] Email composer interface\n- [ ] Recipient segmentation (all, by tier)\n- [ ] Email templates library\n- [ ] Send immediately or schedule\n- [ ] Send history log\n- [ ] Open rate tracking\n- [ ] Click tracking\n- [ ] Unsubscribe handling\n- [ ] Integration with Resend/SendGrid",
+          "labels": ["phase-5", "email", "engagement"]
+        },
+        {
+          "title": "Build direct messaging between creators and fans",
+          "body": "## Description\nImplement 1:1 messaging:\n- Creator to fan messaging\n- Fan to creator (if enabled)\n- Message threads\n- Notifications\n\n## Acceptance Criteria\n- [ ] Message compose UI\n- [ ] Conversation threads view\n- [ ] Real-time message delivery (or polling)\n- [ ] Unread indicators\n- [ ] Email notification for new messages\n- [ ] Creator inbox with fan list\n- [ ] Fan inbox with creator list\n- [ ] Block/report functionality",
+          "labels": ["phase-5", "messaging", "engagement"]
+        },
+        {
+          "title": "Create comment system for posts",
+          "body": "## Description\nAdd commenting to creator posts:\n- Threaded comments\n- Fan-only comments (tier-gated)\n- Creator replies\n- Moderation tools\n\n## Acceptance Criteria\n- [ ] Comment form on posts\n- [ ] Threaded replies\n- [ ] Only subscribers can comment (configurable)\n- [ ] Creator highlighted replies\n- [ ] Edit/delete own comments\n- [ ] Creator moderation (delete, hide)\n- [ ] Comment notifications\n- [ ] Anti-spam measures",
+          "labels": ["phase-5", "comments", "engagement"]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Phase 6: Growth Tools",
+      "description": "Build analytics, retention tools, and growth features for creators.",
+      "labels": ["phase-6", "growth", "epic"],
+      "milestone": "Growth Tools",
+      "children": [
+        {
+          "title": "Implement churn prediction algorithm",
+          "body": "## Description\nBuild a system to predict which fans are likely to churn:\n- Machine learning model or heuristics\n- Risk scoring\n- Early warning alerts\n- Factors analysis\n\n## Acceptance Criteria\n- [ ] Churn prediction model/algorithm\n- [ ] Risk score per fan (high/medium/low)\n- [ ] At-risk fans dashboard widget\n- [ ] Factors contributing to risk\n- [ ] Alert when fan becomes at-risk\n- [ ] Historical churn data analysis\n- [ ] Model accuracy tracking",
+          "labels": ["phase-6", "churn", "analytics"]
+        },
+        {
+          "title": "Build re-engagement campaign tools",
+          "body": "## Description\nCreate tools for win-back campaigns:\n- At-risk fan targeting\n- Automated re-engagement emails\n- Special offers for at-risk fans\n- Campaign performance tracking\n\n## Acceptance Criteria\n- [ ] At-risk fan list view\n- [ ] One-click re-engagement email\n- [ ] Automated drip campaigns\n- [ ] Special discount offers\n- [ ] Campaign templates\n- [ ] A/B testing support\n- [ ] Campaign analytics",
+          "labels": ["phase-6", "retention", "campaigns"]
+        },
+        {
+          "title": "Create comprehensive analytics dashboard",
+          "body": "## Description\nBuild detailed analytics for creators:\n- Revenue analytics over time\n- Fan acquisition sources\n- Content performance\n- Tier distribution\n- Cohort analysis\n\n## Acceptance Criteria\n- [ ] Revenue chart (daily/weekly/monthly)\n- [ ] Fan growth chart\n- [ ] Top performing content\n- [ ] Tier breakdown pie chart\n- [ ] Acquisition source tracking\n- [ ] Cohort retention analysis\n- [ ] Export analytics data\n- [ ] Date range selector",
+          "labels": ["phase-6", "analytics", "dashboard"]
+        },
+        {
+          "title": "Implement public API for integrations",
+          "body": "## Description\nBuild a public API for creator integrations:\n- API key management\n- Fan data endpoints\n- Content endpoints\n- Webhook subscriptions\n- Rate limiting\n\n## Acceptance Criteria\n- [ ] API key generation UI\n- [ ] API documentation (OpenAPI/Swagger)\n- [ ] Fan list endpoint\n- [ ] Content CRUD endpoints\n- [ ] Webhook subscription management\n- [ ] Rate limiting per key\n- [ ] Usage dashboard\n- [ ] API versioning",
+          "labels": ["phase-6", "api", "integrations"]
+        },
+        {
+          "title": "Build audience export and portability features",
+          "body": "## Description\nEnable creators to own and export their audience data:\n- Fan data export (CSV, JSON)\n- Email list export\n- Data portability compliance\n- Import from other platforms\n\n## Acceptance Criteria\n- [ ] Export fans to CSV\n- [ ] Export fans to JSON\n- [ ] Email list export (for email tools)\n- [ ] Content export\n- [ ] GDPR-compliant data export\n- [ ] Import fans from CSV\n- [ ] Platform migration guide",
+          "labels": ["phase-6", "export", "portability"]
+        },
+        {
+          "title": "Create referral and affiliate system",
+          "body": "## Description\nBuild referral tools for organic growth:\n- Fan referral links\n- Referral rewards\n- Affiliate tracking\n- Creator cross-promotion\n\n## Acceptance Criteria\n- [ ] Unique referral links per fan\n- [ ] Referral tracking\n- [ ] Reward configuration (discount, credit)\n- [ ] Referral leaderboard\n- [ ] Affiliate dashboard\n- [ ] Creator-to-creator referrals\n- [ ] Payout for affiliates",
+          "labels": ["phase-6", "referral", "growth"]
+        }
+      ]
+    }
+  ]
+}
